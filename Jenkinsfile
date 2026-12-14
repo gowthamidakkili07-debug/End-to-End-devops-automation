@@ -3,40 +3,68 @@ pipeline {
     agent any
 
     stages {
+
         stage('Checkout') {
             steps {
                 checkout scm
             }
         }
 
-        stage('Verify Python') {
+        stage('Create Python Environment') {
             steps {
-                sh 'python3 --version'
+                sh '''
+                    python3 -m venv /tmp/jenkins-venv
+                    /tmp/jenkins-venv/bin/python --version
+                    /tmp/jenkins-venv/bin/python -m pip --version
+                '''
             }
         }
 
         stage('Install Dependencies') {
             steps {
-                sh 'pip3 install -r requirements.txt'
+                sh '''
+                    /tmp/jenkins-venv/bin/python -m pip install -r requirements.txt
+                '''
             }
         }
 
         stage('Run Tests') {
             steps {
-                sh 'python3 -m pytest -v'
+                sh '''
+                    /tmp/jenkins-venv/bin/python -m pytest -v
+                '''
             }
         }
 
         stage('Build Docker Image') {
             steps {
-                sh 'docker build -t end-to-end-devops-app:1.0 -f docker/Dockerfile .'
+                sh '''
+                    docker build -t end-to-end-devops-app:1.0 -f docker/Dockerfile .
+                '''
             }
         }
 
         stage('Verify Docker Image') {
             steps {
-                sh 'docker images end-to-end-devops-app'
+                sh '''
+                    docker images end-to-end-devops-app
+                '''
             }
         }
     }
+
+    post {
+        success {
+            echo 'SUCCESS: End-to-End DevOps Pipeline completed!'
+        }
+
+        failure {
+            echo 'FAILURE: Pipeline execution failed. Check the console output.'
+        }
+
+        always {
+            echo 'Jenkins pipeline execution finished.'
+        }
+    }
 }
+
