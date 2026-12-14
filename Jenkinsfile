@@ -51,6 +51,27 @@ pipeline {
                 '''
             }
         }
+
+        stage('Push Docker Image to Docker Hub') {
+            steps {
+                withCredentials([usernamePassword(
+                    credentialsId: 'dockerhub-credentials',
+                    usernameVariable: 'DOCKERHUB_USERNAME',
+                    passwordVariable: 'DOCKERHUB_PASSWORD'
+                )]) {
+                    sh '''
+                        set +x
+                        echo "$DOCKERHUB_PASSWORD" | docker login -u "$DOCKERHUB_USERNAME" --password-stdin
+
+                        docker tag end-to-end-devops-app:1.0 "$DOCKERHUB_USERNAME/end-to-end-devops-app:1.0"
+
+                        docker push "$DOCKERHUB_USERNAME/end-to-end-devops-app:1.0"
+
+                        docker logout
+                    '''
+                }
+            }
+        }
     }
 
     post {
