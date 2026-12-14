@@ -273,6 +273,10 @@ The project demonstrates practical experience with DevOps automation and cloud-n
 
 GitHub: https://github.com/gowthamidakkili07-debug/End-to-End-devops-automation
 
+## Project Documentation
+
+[View Complete Project Documentation (PDF)](https://github.com/gowthamidakkili07-debug/End-to-End-devops-automation/blob/main/Project%20Documentation-End-To-End%20Devops%20Automation.pdf)
+
 Docker Hub: https://hub.docker.com/r/gowthamidakkili/end-to-end-devops-app
 
 ---
