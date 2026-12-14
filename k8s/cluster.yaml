@@ -1,0 +1,21 @@
+
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+
+metadata:
+  name: end-to-end-eks
+  region: us-east-1
+  version: "1.35"
+
+vpc:
+  nat:
+    gateway: Disable
+
+managedNodeGroups:
+  - name: end-to-end-workers
+    instanceType: c7i-flex.large
+    desiredCapacity: 1
+    minSize: 1
+    maxSize: 1
+    volumeSize: 20
+
